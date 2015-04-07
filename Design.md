@@ -2,6 +2,8 @@
 
 ## RESTful API
 
+Api stuff goes here
+
 ## Models
 The three pillars of the website are Celebrities, Crimes, and Charges; for each pillar there is a flask model. An instance of the Celebrity model, unsurprisingly, corresponds to a specific celebrity. A Crime instance is a type of crime. Lastly, a Charge is little more than a tuple containing a celebrity and a crime, and corresponds to a specific instance of the celebrity in question being charged with performing the crime in question. In addition to these models corresponding to the three pillars, there is another model: CelebrityAlias. This model is quite simple, containing a celebrity and a string alias; it is not discussed in detail. The following UML diagram shows the relationships between the models. The CrimeDescription table is extraneous and not in use.
 
@@ -55,17 +57,21 @@ Additionally, below are the three main models in a form very similar to their SQ
 
 ## Configurations
 Our nginx routing is defined in /etc/nginx/sites-enabled/default and strictly routes any http requests made to the server directly to our uWSGI application which it expect to find at 127.0.0.1:5000. This is not flexible, and the correct way to do this would be to tell uWSGI to write a socket file somewhere and change the nginx configuration to point to that file instead of the string literal. We had issues getting uWSGI to run correctly with the socket file configuration, but this is a planned improvement.
-    Our uWSGI configuration is very simple and has been streamlined for server management. The entirety of the configuration is handled by uwsgi.sh. When running the start command, it initializes the application via nohup with the following flags:
-socket: Defines what ip address and port the application is listening on.
-wsgi-file: Defines the location of the python file which has the flask application imported globally (in our case, run.py).
-master: Sets up a master/worker configuration.
-processes: Sets up 4 worker processes.
-thread: Sets up two threads for those workers.
-callable: The name of the flask application as defined in the wsgi-file
-pidfile: Declares an (existing) file to overwrite with the pid of the master uWSGI process.
-    When uwsgi.sh is run with the stop command, it reads the defined pidfile and sends a SIGINT signal to the process there, which causes the master process to shutdown all worker processes then shut istelf down. The script starts the server via the nohup program, to keep it running after logout, however this is not the recommended method of keeping a uWSGI application running. This should eventually be migrated over to uWSGI-Emperor to manage startup and maintenance of the uWSGI application. We opted to use nohup for simplicity sake.
-    Our postgres configuration is particularly inelegant solution that was decided upon to reduce development overhead. We have two postgres users, postgres and parker. Parker is the actual owner of the celebs database, however the account goes mostly untouched. All processes intending to touch the server must be run as the postgres user. I repeat, you must ‘su postgres’ (password cs373) then execute commands like ‘python3 initialize_db.py’, ‘python3 run.py -p 5050’, or ‘./uwsgi.sh start’, otherwise the process will not hae adaquet permissions to read from the database.
-Technologies Used
+
+Our uWSGI configuration is very simple and has been streamlined for server management. The entirety of the configuration is handled by uwsgi.sh. When running the start command, it initializes the application via nohup with the following flags:
+* socket: Defines what ip address and port the application is listening on.
+* wsgi-file: Defines the location of the python file which has the flask application imported globally (in our case, run.py).
+* master: Sets up a master/worker configuration.
+* processes: Sets up 4 worker processes.
+* thread: Sets up two threads for those workers.
+* callable: The name of the flask application as defined in the wsgi-file
+* pidfile: Declares an (existing) file to overwrite with the pid of the master uWSGI process.
+
+When uwsgi.sh is run with the stop command, it reads the defined pidfile and sends a SIGINT signal to the process there, which causes the master process to shutdown all worker processes then shut istelf down. The script starts the server via the nohup program, to keep it running after logout, however this is not the recommended method of keeping a uWSGI application running. This should eventually be migrated over to uWSGI-Emperor to manage startup and maintenance of the uWSGI application. We opted to use nohup for simplicity sake.
+
+Our postgres configuration is particularly inelegant solution that was decided upon to reduce development overhead. We have two postgres users, postgres and parker. Parker is the actual owner of the celebs database, however the account goes mostly untouched. All processes intending to touch the server must be run as the postgres user. I repeat, you must ‘su postgres’ (password cs373) then execute commands like ‘python3 initialize_db.py’, ‘python3 run.py -p 5050’, or ‘./uwsgi.sh start’, otherwise the process will not hae adaquet permissions to read from the database.
+
+## Technologies Used
 
 ### Flask
 A python framework for building websites. Flask also contains other useful frameworks like jinja and SQLAlchemy. An instance of the Flask application contains all logic necessary to run the server, http routing to functions, static file routing, and http responses. This server can be run directly,, this is used as the development server.
