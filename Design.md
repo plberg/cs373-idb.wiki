@@ -10,12 +10,12 @@ The three pillars of the website are Celebrities, Crimes, and Charges; for each 
 Additionally, below are the three main models in a form very similar to their SQLAlchemy definitions. There are some things worth noting which are not evident from the UML diagram. First, id is a unique identifier which is created automatically at instantiation. Also, the only required fields in Celebrity and Crime are the name fields, and the only required fields in Charge are celebrity and crime. Any interesting use of the models will instantiate most of the optional fields, but leaving them out makes design and testing easier. Finally, the relationship fields are implicit in the UML diagram, but explicit in the definitions.  These are not actually data held in the instances, but are database queries which are resolved dynamically. Thus they can only be called after all instances are added to the database. Note that the only relationships fields that are actually required to make the system work are Charge’s celebrity and crime fields. All other relationships could have been obtained by explicitly querying the database tables associated with the models, but the field notation is easier to use.
 
 ### Crime
-  id : integer (primary key, unique)
-  name : string
-  wiki_url : string (optional)
-  description : string (optional)
-  celebrities : relationship (Celebrity, though Charge)
-  charges : relationship (Charge)
+  *id : integer (primary key, unique)
+  *name : string
+  *wiki_url : string (optional)
+  *description : string (optional)
+  *celebrities : relationship (Celebrity, though Charge)
+  *charges : relationship (Charge)
 
 ### Celebrity
   id : integer (primary key, unique)
