@@ -1,5 +1,3 @@
-# Design
-
 ## RESTful API
 
 Api stuff goes here
