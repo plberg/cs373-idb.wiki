@@ -1,5 +1,3 @@
-# Tests
-
 As it is difficult to test visual aspects of a website, the unit tests for this project are only used to verify the correctness of the back-end. Specifically, there are unit tests which check that the models are correct, tests which check the database interactions, and tests which check the api functions.
 Because the application has a database and a running server instance, the unit tests require setUp and tearDown methods to handle configuration. One problematic aspect of testing the server is that there is a single global server instance, the flask app. This makes it difficult to spin up multiple instances of the server application with different configurations, which would make testing simpler and would be a valuable change in future iterations.  The key part of the flask app that needs to be configured for testing is the app’s setting the app’s database. The database is simply a separate database from the production database; the tables in the database are created before each test and deleted after each test. The remainder of this section consists of a description of the different types of tests.
 
