@@ -1,5 +1,3 @@
-# Introduction
-
 Given the goal of creating an IMDB style website that displays information about celebrities and the crimes they have allegedly committed, how should we model the data on the server side? Also, what is a reasonable API for querying this data? Note that there is an extension of this problem: we would like the platform to be reasonable not only for our internal use, but also for any arbitrary third-party that would like to query our database.
 
 ## Data Representation
