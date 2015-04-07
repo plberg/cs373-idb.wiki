@@ -1,0 +1,92 @@
+# Design
+
+## RESTful API
+
+## Models
+The three pillars of the website are Celebrities, Crimes, and Charges; for each pillar there is a flask model. An instance of the Celebrity model, unsurprisingly, corresponds to a specific celebrity. A Crime instance is a type of crime. Lastly, a Charge is little more than a tuple containing a celebrity and a crime, and corresponds to a specific instance of the celebrity in question being charged with performing the crime in question. In addition to these models corresponding to the three pillars, there is another model: CelebrityAlias. This model is quite simple, containing a celebrity and a string alias; it is not discussed in detail. The following UML diagram shows the relationships between the models. The CrimeDescription table is extraneous and not in use.
+
+![Models](https://raw.githubusercontent.com/plberg/cs373-idb/master/uml.jpg)
+
+Additionally, below are the three main models in a form very similar to their SQLAlchemy definitions. There are some things worth noting which are not evident from the UML diagram. First, id is a unique identifier which is created automatically at instantiation. Also, the only required fields in Celebrity and Crime are the name fields, and the only required fields in Charge are celebrity and crime. Any interesting use of the models will instantiate most of the optional fields, but leaving them out makes design and testing easier. Finally, the relationship fields are implicit in the UML diagram, but explicit in the definitions.  These are not actually data held in the instances, but are database queries which are resolved dynamically. Thus they can only be called after all instances are added to the database. Note that the only relationships fields that are actually required to make the system work are Charge’s celebrity and crime fields. All other relationships could have been obtained by explicitly querying the database tables associated with the models, but the field notation is easier to use.
+
+### Crime
+  id : integer (primary key, unique)
+  name : string
+  wiki_url : string (optional)
+  description : string (optional)
+  celebrities : relationship (Celebrity, though Charge)
+  charges : relationship (Charge)
+
+### Celebrity
+  id : integer (primary key, unique)
+  name : string
+  description : string (optional)
+  twitter_handle : string (optional)
+  birthday : datetime (optional)
+  wiki_url : string (optional)
+  imdb_url : string (optional)
+  picture_url : string (optional)
+  aliases : relationship (CelebrityAlias)
+  crimes : relationship (Crime, through Charge)
+  charges : relationship (Charge)
+
+### Charge
+  id : integer (primary key, unique)
+  date : datetime (optional)
+  location : string (optional)
+  description : string (optional)
+  attorney : string (optional)
+  classification : string (optional)
+  celebrity_id : integer (foreign key, Celebrity.id)
+  crime_id : integer (foreign key, Crime.id)
+  crime : relationship (Crime)
+  celebrity : relationship (Celebrity)
+
+## Code Source:
+api.py: Contains all route definitions annd json response generations that re required by the api.
+app.py: Contains the flask app definition and configurations.
+initialize_db.py: Containt the entirety of the database as a combination of raw data and defined SQLAlchemy models. Used to update the database. This is inelegant, however very useful for our small data size and quick data and model turn around.
+tests.py: Contains all tests, which are discussed in deatil later in this report.
+models.py: Contains detailed definitions of our three content pillars and four database tables.
+views.py: Eqivilant to api.py, except for routing the webpages and http responses.
+filters.py: Contains filter functions that are passed in to the jinja template evaluations. Use this to pass functions to templates.
+run.py: Runs the development server. Also used by uWSGI to define and import the application.
+uwsgi.sh: Used for mangement of the uWSGI application. ./uwsgi.sh start will start the application and ./uwsgi.stop will elegantly kill it.
+
+## Configurations
+Our nginx routing is defined in /etc/nginx/sites-enabled/default and strictly routes any http requests made to the server directly to our uWSGI application which it expect to find at 127.0.0.1:5000. This is not flexible, and the correct way to do this would be to tell uWSGI to write a socket file somewhere and change the nginx configuration to point to that file instead of the string literal. We had issues getting uWSGI to run correctly with the socket file configuration, but this is a planned improvement.
+    Our uWSGI configuration is very simple and has been streamlined for server management. The entirety of the configuration is handled by uwsgi.sh. When running the start command, it initializes the application via nohup with the following flags:
+socket: Defines what ip address and port the application is listening on.
+wsgi-file: Defines the location of the python file which has the flask application imported globally (in our case, run.py).
+master: Sets up a master/worker configuration.
+processes: Sets up 4 worker processes.
+thread: Sets up two threads for those workers.
+callable: The name of the flask application as defined in the wsgi-file
+pidfile: Declares an (existing) file to overwrite with the pid of the master uWSGI process.
+    When uwsgi.sh is run with the stop command, it reads the defined pidfile and sends a SIGINT signal to the process there, which causes the master process to shutdown all worker processes then shut istelf down. The script starts the server via the nohup program, to keep it running after logout, however this is not the recommended method of keeping a uWSGI application running. This should eventually be migrated over to uWSGI-Emperor to manage startup and maintenance of the uWSGI application. We opted to use nohup for simplicity sake.
+    Our postgres configuration is particularly inelegant solution that was decided upon to reduce development overhead. We have two postgres users, postgres and parker. Parker is the actual owner of the celebs database, however the account goes mostly untouched. All processes intending to touch the server must be run as the postgres user. I repeat, you must ‘su postgres’ (password cs373) then execute commands like ‘python3 initialize_db.py’, ‘python3 run.py -p 5050’, or ‘./uwsgi.sh start’, otherwise the process will not hae adaquet permissions to read from the database.
+Technologies Used
+
+### Flask
+A python framework for building websites. Flask also contains other useful frameworks like jinja and SQLAlchemy. An instance of the Flask application contains all logic necessary to run the server, http routing to functions, static file routing, and http responses. This server can be run directly,, this is used as the development server.
+
+### SQLAlchemy
+An object relational mapper and database wrapper. In the running flask application the models are reified as python objects. We also wish to hold the model instances in a database for persistent storage and for speed and ease of manipulation. A possible implementation would define the python class for each model separately from the database schema for each model, as well as a mechanism for mapping between these  model representations. SQLalchemy lets us define both the class and schema simultaneously and performs the mapping automatically.
+
+### PostgreSQL
+A relational database management system. This is used to hold the model instances which are dynamically injected into the web pages.
+
+### Jinja
+A template system for injecting values computed from python code into html pages.    
+
+### Bootstrap
+A css library which provides the look and feel of the website.
+
+### APIary
+This is not actually a part of the running system. It provides a way to design the API interface before working on the implementation, and hosts nicely formatted documentation of the API.
+
+### uWSGI
+The protocol in which our flask application serves local urls (127.0.0.1:5000). Most uWSGI setup is performed and handled by the flask application behind the scenes, however when running the application directly through uWSGI instead of python, certain configurations need to be supplied.
+
+### nginx
+The server routing software that listens on port 80 for HTTP requests and forwards them to our custom defined server directive, our uWSGI application. This allows serving our server through external urls like celebrapsheet.tk 
