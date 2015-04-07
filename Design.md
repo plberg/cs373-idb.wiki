@@ -18,40 +18,40 @@ Additionally, below are the three main models in a form very similar to their SQ
   * charges : relationship (Charge)
 
 ### Celebrity
-  id : integer (primary key, unique)
-  name : string
-  description : string (optional)
-  twitter_handle : string (optional)
-  birthday : datetime (optional)
-  wiki_url : string (optional)
-  imdb_url : string (optional)
-  picture_url : string (optional)
-  aliases : relationship (CelebrityAlias)
-  crimes : relationship (Crime, through Charge)
-  charges : relationship (Charge)
+  * id : integer (primary key, unique)
+  * name : string
+  * description : string (optional)
+  * twitter_handle : string (optional)
+  * birthday : datetime (optional)
+  * wiki_url : string (optional)
+  * imdb_url : string (optional)
+  * picture_url : string (optional)
+  * aliases : relationship (CelebrityAlias)
+  * crimes : relationship (Crime, through Charge)
+  * charges : relationship (Charge)
 
 ### Charge
-  id : integer (primary key, unique)
-  date : datetime (optional)
-  location : string (optional)
-  description : string (optional)
-  attorney : string (optional)
-  classification : string (optional)
-  celebrity_id : integer (foreign key, Celebrity.id)
-  crime_id : integer (foreign key, Crime.id)
-  crime : relationship (Crime)
-  celebrity : relationship (Celebrity)
+  * id : integer (primary key, unique)
+  * date : datetime (optional)
+  * location : string (optional)
+  * description : string (optional)
+  * attorney : string (optional)
+  * classification : string (optional)
+  * celebrity_id : integer (foreign key, Celebrity.id)
+  * crime_id : integer (foreign key, Crime.id)
+  * crime : relationship (Crime)
+  * celebrity : relationship (Celebrity)
 
 ## Code Source:
-api.py: Contains all route definitions annd json response generations that re required by the api.
-app.py: Contains the flask app definition and configurations.
-initialize_db.py: Containt the entirety of the database as a combination of raw data and defined SQLAlchemy models. Used to update the database. This is inelegant, however very useful for our small data size and quick data and model turn around.
-tests.py: Contains all tests, which are discussed in deatil later in this report.
-models.py: Contains detailed definitions of our three content pillars and four database tables.
-views.py: Eqivilant to api.py, except for routing the webpages and http responses.
-filters.py: Contains filter functions that are passed in to the jinja template evaluations. Use this to pass functions to templates.
-run.py: Runs the development server. Also used by uWSGI to define and import the application.
-uwsgi.sh: Used for mangement of the uWSGI application. ./uwsgi.sh start will start the application and ./uwsgi.stop will elegantly kill it.
+* api.py: Contains all route definitions annd json response generations that re required by the api.
+* app.py: Contains the flask app definition and configurations.
+* initialize_db.py: Containt the entirety of the database as a combination of raw data and defined SQLAlchemy models. Used to update the database. This is inelegant, however very useful for our small data size and quick data and model turn around.
+* tests.py: Contains all tests, which are discussed in deatil later in this report.
+* models.py: Contains detailed definitions of our three content pillars and four database tables.
+* views.py: Eqivilant to api.py, except for routing the webpages and http responses.
+*  filters.py: Contains filter functions that are passed in to the jinja template evaluations. Use this to pass *functions to templates.
+* run.py: Runs the development server. Also used by uWSGI to define and import the application.
+* uwsgi.sh: Used for mangement of the uWSGI application. ./uwsgi.sh start will start the application and ./uwsgi.stop will elegantly kill it.
 
 ## Configurations
 Our nginx routing is defined in /etc/nginx/sites-enabled/default and strictly routes any http requests made to the server directly to our uWSGI application which it expect to find at 127.0.0.1:5000. This is not flexible, and the correct way to do this would be to tell uWSGI to write a socket file somewhere and change the nginx configuration to point to that file instead of the string literal. We had issues getting uWSGI to run correctly with the socket file configuration, but this is a planned improvement.
