@@ -1,4 +1,19 @@
 ## RESTful API
+The RESTful API provides access to six different functions, two for each of the models. For a given model, one of these calls returns a list of all its elements (or more specifically, abbreviations of the elements), and the other call returns all the information for a specific element of the model type. The element abbreviations consist of the element id, the URI of element's API call, and in the case of the celebrity and crime models, the element name. The following are the API endpoints, where {id} is the integer id of the element in question.
+
+* /api/celebrity
+* /api/celebrity/{id}
+* /api/crime
+* /api/crime/{id}
+* /api/charge
+* /api/charge/{id}
+
+
+
+
+
+
+
 
 Api stuff goes here
 
