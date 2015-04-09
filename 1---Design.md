@@ -87,7 +87,7 @@ For example, let's say someone wanted to find all the information on Carlos Irwi
             "wiki_url": "http://en.wikipedia.org/wiki/Rhymin"
         }
         
-*Querying '/api/charge' returns data in the form:
+* Querying '/api/charge' returns data in the form:
 
         [{
             "uri": "http://23.253.252.30/api/charge/1", "id": 1
