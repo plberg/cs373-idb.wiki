@@ -1,11 +1,12 @@
-
+# Test Introduction
 As it is difficult to test visual aspects of a website, the unit tests for this project are only used to verify the correctness of the back-end. Specifically, there are unit tests which check that the models are correct, tests which check the database interactions, and tests which check the api functions.
 Because the application has a database and a running server instance, the unit tests require setUp and tearDown methods to handle configuration. The key part of the flask app that needs to be configured for testing is setting the app’s database. The database is simply a separate database from the production database; the tables in the database are created before each test and deleted after each test. Because the app needs to be reconfigured for testing, it was important that a different instance of the Flask app be used in unit tests. Because of this we chose to run the tests on a separate server from the main website server. There follows a brief discussion of what this separate testing server entails, then the remainder of this section consists of a description of the different types of unit tests.
 
 ## Separate Test Server Discussion
 The testing server provides an API call that runs the tests and returns the output as a string. Then the main website queries this API and displays its output on a tests page. We would have liked to make a more interactive testing page that shows progress as the tests are being run, to make it more clear that the test page is not just printing a hard-coded string. Specifically, we would have liked to display the test results as an attractive progress bar rather than as pure text. We researched using server sent events to stream the results from the testing server as they are produced, but this proved difficult to implement; if possible we will add this feature in the next iteration. 
 
-## Model Attribute Tests
+## Types of Tests
+### Model Attribute Tests
 These tests do not consider the database aspects of the model instances, but treat them as regular objects.  This just means that to test a given model we simply create an instance of the model and verify that the field values are correct. Because we do not add the model instance to the database, any fields which correspond to queries on other model tables will not have a meaningful value. So we check that all regular data fields contain the correct data, and all query fields return the empty list.
 
 ## Model database tests
