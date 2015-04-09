@@ -14,13 +14,46 @@ For example, let's say someone wanted to find all the information on Carlos Irwi
 
 ### Examples of API Calls from Apiary Documentation
 
-* Query '/api/celebrity' returns:
+* Querying '/api/celebrity' returns data in the form:
 
         [{
           "uri": "http://23.253.252.30/api/celebrity/1", "name": "John Smith", "id": 1
         }, {
           "uri": "http://23.253.252.30/api/celebrity/1", "name": "Jane Doe", "id": 2
         }]
+
+
+* Querying '/api/celebrity/{id}' returns data in the form:
+        {
+            "aliases":
+            [{
+                "alias": "Jimmy John", "id": 1
+            }, {
+                "alias": "J", "id": 2
+            }],
+            "birthday": "10-20-2003",
+            "charges":
+            [{
+                "id": 1, "uri": "http://23.253.252.30/api/charge/1"
+            }, {
+                "id": 2, "uri": "http://23.253.252.30/api/charge/2"
+            }],
+            "crimes":
+            [{
+                "id": 1, "name": "Rhymin",
+                "uri": "http://23.253.252.30/api/crime/1"
+            }, {
+                "id": 3, "name": "Stealin",
+                "uri": "http://23.253.252.30/api/crime/3"
+            }],
+            "description": "Description that may contain markup<br />.",
+            "id": 1,
+            "imdb_url": "http://www.imdb.com/name/nm0123456/",
+            "name": "John Smith",
+            "picture_url": "http://some.domain/resource",
+            "twitter_handle": "@JSmith",
+            "wiki_url": "http://en.wikipedia.org/wiki/JohnSmith"
+        }
 
 
 
