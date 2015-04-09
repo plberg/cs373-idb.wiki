@@ -24,6 +24,7 @@ For example, let's say someone wanted to find all the information on Carlos Irwi
 
 
 * Querying '/api/celebrity/{id}' returns data in the form:
+
         {
             "aliases":
             [{
