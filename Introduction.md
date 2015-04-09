@@ -6,6 +6,13 @@ From a development perspective, we tackled this problem before defining the API.
 ## API Design
 The key to our API design iteration process was taking on the perspective of a client of our API. We wanted anyone using the platform to be able to interact with it as a black box for any arbitrary use of the data. What is interesting about this process is that, in reality, the design process involves defining what these arbitrary uses might look like. The end goal was to produce a minimal API; in other words, we wanted to minimize the total number of queries and to make each response as concise as possible. Ultimately we determined that: the pillars would be queried in isolation; a client would either query a pillar as a whole or an individual member of a pillar; whole pillar queries were likely to be used for internal logic or listing and therefore should respond with minimum information; and individual member queries should respond with all data associated with a member (rather than dividing the member query into arbitrary permutations that unnecessarily increase complexity).
 
+## The "Problem"
+The "problem", in the general sense, that we tackled with this website is that of celebrities and their respective rap sheets. Celebrities often clash with the law and the information regarding these encounters, while it exists, is often spread throughout many different sources. The "problem", more specifically, that we solved is that of consolidating the data regarding celebrities and their crimes. 
+
+As mentioned previously, another aspect of this project is to be able to share the consolidated data via an API. This required the thought-out design of an intuitive API design and implementation in order to allow third parties to access and use the data consolidated on the website.
+
+Finally, it is also important to display all this information in a meaningful and aesthetically pleasing manner. This is not limited to simply the website but also includes the technical report, API documentation, UML diagrams, and PyDoc documentation.
+ 
 ## Use Cases
 In the case of our website, the primary use case is purely for fun, to satisfy curiosity, and to explore the use of combining different technologies in order to create a fully-fledged product. Did you know George Clooney has been arrested for civil disobedience or that DMX seems to enjoy driving without a license? 
 
