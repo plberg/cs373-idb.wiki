@@ -56,7 +56,62 @@ For example, let's say someone wanted to find all the information on Carlos Irwi
             "wiki_url": "http://en.wikipedia.org/wiki/JohnSmith"
         }
 
+* Querying '/api/crime' returns data in the form:
 
+        [{
+            "uri": "http://23.253.252.30/api/crime/1", "name": "Rhymin", "id": 1
+        }, {
+            "uri": "http://23.253.252.30/api/crime/2", "name": "Cheatin", "id": 2
+        }, {
+            "uri": "http://23.253.252.30/api/crime/3", "name": "Stealin", "id": 3
+        }]
+
+* Querying '/api/crime/{id}' returns data in the form:
+
+        {
+            "celebrities":
+            [{
+                "id": 1, "name": "John Smith", "uri": "http://23.253.252.30/api/celebrity/1"
+            }, {
+                "id": 2, "name": "Jane Doe", "uri": "http://23.253.252.30/api/celebrity/2"
+            }],
+            "charges":
+            [{
+                "id": 1, "uri": "http://23.253.252.30/api/charge/1"
+            }, {
+                "id": 2, "uri": "http://23.253.252.30/api/charge/2"
+            }],
+            "description": "Rhymin in the face of the law.",
+            "id": 1,
+            "name": "Rhymin",
+            "wiki_url": "http://en.wikipedia.org/wiki/Rhymin"
+        }
+        
+*Querying '/api/charge' returns data in the form:
+
+        [{
+            "uri": "http://23.253.252.30/api/charge/1", "id": 1
+        }, {
+            "uri": "http://23.253.252.30/api/charge/2", "id": 2
+        }]
+
+* Querying '/api/charge/{id}' returns data in the form:
+
+        {
+            "attorney": "Name or Null",
+            "celebrity":
+            {
+                "id": 1, "name": "John Smith", "uri": "http://23.253.252.30/api/celebrity/1"
+            },
+            "classification": "Class A Misdemeanor",
+            "crime":
+            {
+                "id": 1, "name": "Rhymin", "uri": "http://23.253.252.30/api/crime/1"
+            },
+            "date": "10-20-2003",
+            "description": "Actor John Smith was found Rhymin in the early morning.",
+            "location": "Austin, Texas"
+        }
 
 ## Models
 The three pillars of the website are Celebrities, Crimes, and Charges; for each pillar there is a flask model. An instance of the Celebrity model, unsurprisingly, corresponds to a specific celebrity. A Crime instance is a type of crime. Lastly, a Charge is little more than a tuple containing a celebrity and a crime, and corresponds to a specific instance of the celebrity in question being charged with performing the crime in question. In addition to these models corresponding to the three pillars, there is another model: CelebrityAlias. This model is quite simple, containing a celebrity and a string alias; it is not discussed in detail. The following UML diagram shows the relationships between the models. The CrimeDescription table is extraneous and not in use.
