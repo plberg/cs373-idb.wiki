@@ -2,6 +2,13 @@
 
 Api stuff goes here
 
+### Design
+In order to design the RESTful API it is necessary to consider what the end-user could possibly want and how to effectively service those needs. In this case, the most effective way to do that is through allowing the end-user to ask for a list of all the possible Celebrity, Crime, or Charge objects. The returned list does not contain all the information about the given Celebrity, Crime, or Charge, instead it provides identifying information as well as a URI to that specific object. The reason being, each data object contains a plethora of attributes and listing all that information when receiving an API request for all the Celebrities, Crimes, or Charges is inefficient. Furthermore, listing all that information simply makes it harder for the end-user to find the specific object they are looking for since they have to sift through additional irrelevant data. 
+
+For example, let's say someone wanted to find all the information on Carlos Irwin Estévez (Charlie Sheen). First, one would ask for all the Celebrities. Then, identify the 'id' attribute of Charlie Sheen and, finally, make an API request for that specific object by 'id'. 
+
+
+
 ## Models
 The three pillars of the website are Celebrities, Crimes, and Charges; for each pillar there is a flask model. An instance of the Celebrity model, unsurprisingly, corresponds to a specific celebrity. A Crime instance is a type of crime. Lastly, a Charge is little more than a tuple containing a celebrity and a crime, and corresponds to a specific instance of the celebrity in question being charged with performing the crime in question. In addition to these models corresponding to the three pillars, there is another model: CelebrityAlias. This model is quite simple, containing a celebrity and a string alias; it is not discussed in detail. The following UML diagram shows the relationships between the models. The CrimeDescription table is extraneous and not in use.
 
