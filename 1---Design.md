@@ -1,6 +1,10 @@
 ## RESTful API
-The RESTful API provides access to six different functions, two for each of the models. For a given model, one of these calls returns a list of all its elements (or more specifically, abbreviations of the elements), and the other call returns all the information for a specific element of the model type. When designing the API, it was obvious that we would want these two API calls for each model, one for the all the elements in the model and one for each single element. It was less obvious what the call for the whole models should return. We could have simply returned a list of all the elements in full detail, or on the opposite end of the spectrum, we could have returned a list of the element ids. In the latter case, the API would then have to query the single element API to get the complete element data. We chose a compromise, with the abbreviation for each element consisting of the element id, the URI of element's API call, and in the case of the celebrity and crime models, the element name. By including the element name in the abbreviation, an API user can populate a list with the element names without having to query the single element API for each element. By including the URI in the abbreviation, a user can then access all the data for a single element without having to manually construct the appropriate URL. The following are the API endpoints, where {id} is the integer id of the element in question.
+### Design
+In order to design the RESTful API it is necessary to consider what the end-user could possibly want and how to effectively service those needs. In this case, the most effective way to do that is through allowing the end-user to ask for a list of all the possible Celebrity, Crime, or Charge objects. The returned list does not contain all the information about the given Celebrity, Crime, or Charge, instead it provides identifying information as well as a URI to that specific object. The reason being, each data object contains a plethora of attributes and listing all that information when receiving an API request for all the Celebrities, Crimes, or Charges is inefficient. Furthermore, listing all that information simply makes it harder for the end-user to find the specific object they are looking for since they have to sift through additional irrelevant data. 
 
+For example, let's say someone wanted to find all the information on Carlos Irwin Estévez (Charlie Sheen). First, one would ask for all the Celebrities. Then, identify the 'id' attribute of Charlie Sheen and, finally, make an API request for that specific object by 'id'. 
+
+### API Endpoints
 * /api/celebrity
 * /api/celebrity/{id}
 * /api/crime
@@ -8,13 +12,16 @@ The RESTful API provides access to six different functions, two for each of the 
 * /api/charge
 * /api/charge/{id}
 
+### Examples of API Calls from Apiary
+## Celebrity Collection [/api/celebrity]
+### List all Celebrities [GET]
++ Response 200 (application/json)
 
-
-
-### Design
-In order to design the RESTful API it is necessary to consider what the end-user could possibly want and how to effectively service those needs. In this case, the most effective way to do that is through allowing the end-user to ask for a list of all the possible Celebrity, Crime, or Charge objects. The returned list does not contain all the information about the given Celebrity, Crime, or Charge, instead it provides identifying information as well as a URI to that specific object. The reason being, each data object contains a plethora of attributes and listing all that information when receiving an API request for all the Celebrities, Crimes, or Charges is inefficient. Furthermore, listing all that information simply makes it harder for the end-user to find the specific object they are looking for since they have to sift through additional irrelevant data. 
-
-For example, let's say someone wanted to find all the information on Carlos Irwin Estévez (Charlie Sheen). First, one would ask for all the Celebrities. Then, identify the 'id' attribute of Charlie Sheen and, finally, make an API request for that specific object by 'id'. 
+        [{
+          "uri": "http://23.253.252.30/api/celebrity/1", "name": "John Smith", "id": 1
+        }, {
+          "uri": "http://23.253.252.30/api/celebrity/1", "name": "Jane Doe", "id": 2
+        }]
 
 
 
