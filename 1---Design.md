@@ -1,5 +1,5 @@
 ## RESTful API
-The RESTful API provides access to six different functions, two for each of the models. For a given model, one of these calls returns a list of all its elements (or more specifically, abbreviations of the elements), and the other call returns all the information for a specific element of the model type. The element abbreviations consist of the element id, the URI of element's API call, and in the case of the celebrity and crime models, the element name. The following are the API endpoints, where {id} is the integer id of the element in question.
+The RESTful API provides access to six different functions, two for each of the models. For a given model, one of these calls returns a list of all its elements (or more specifically, abbreviations of the elements), and the other call returns all the information for a specific element of the model type. When designing the API, it was obvious that we would want these two API calls for each model, one for the all the elements in the model and one for each single element. It was less obvious what the call for the whole models should return. We could have simply returned a list of all the elements in full detail, or on the opposite end of the spectrum, we could have returned a list of the element ids. In the latter case, the API would then have to query the single element API to get the complete element data. We chose a compromise, with the abbreviation for each element consisting of the element id, the URI of element's API call, and in the case of the celebrity and crime models, the element name. By including the element name in the abbreviation, an API user can populate a list with the element names without having to query the single element API for each element. By including the URI in the abbreviation, a user can then access all the data for a single element without having to manually construct the appropriate URL. The following are the API endpoints, where {id} is the integer id of the element in question.
 
 * /api/celebrity
 * /api/celebrity/{id}
@@ -7,6 +7,7 @@ The RESTful API provides access to six different functions, two for each of the 
 * /api/crime/{id}
 * /api/charge
 * /api/charge/{id}
+
 
 
 
