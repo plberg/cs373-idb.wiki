@@ -17,6 +17,7 @@ The three pillars of the website are Celebrities, Crimes, and Charges; for each 
 Additionally, below are the three main models in a form very similar to their SQLAlchemy definitions. There are some things worth noting which are not evident from the UML diagram. First, id is a unique identifier which is created automatically at instantiation. Also, the only required fields in Celebrity and Crime are the name fields, and the only required fields in Charge are celebrity and crime. Any interesting use of the models will instantiate most of the optional fields, but leaving them out makes design and testing easier. Finally, the relationship fields are implicit in the UML diagram, but explicit in the definitions.  These are not actually data held in the instances, but are database queries which are resolved dynamically. Thus they can only be called after all instances are added to the database. Note that the only relationships fields that are actually required to make the system work are Charge’s celebrity and crime fields. All other relationships could have been obtained by explicitly querying the database tables associated with the models, but the field notation is easier to use.
 
 ### Crime
+The following attributes reflect the essential information regarding a general crime. The relations link a general crime to an actual, specific charge including the celebrity involved. In order to provide more in-depth information regarding a crime, and to avoid the possibility of the description length being limited by the database, a Wikipedia URL concerning the given crime.
   * id : integer (primary key, unique)
   * name : string
   * wiki_url : string (optional)
@@ -25,6 +26,7 @@ Additionally, below are the three main models in a form very similar to their SQ
   * charges : relationship (Charge)
 
 ### Celebrity
+The following attributes represent all the relevant information about a given celebrity. The name, alias(es), and picture all serve to help identify the celebrity in question. The Wikipedia URL is provided in order to provide a source of in-depth information as opposed to the brief overview supplied by the description. The IMDB URL is there to supplement the Wikipedia URL with more information regarding celebrities' involvement in motion pictures. Finally, the crime and charge relations list all the crimes that the celebrity has been charged with.
   * id : integer (primary key, unique)
   * name : string
   * description : string (optional)
@@ -38,6 +40,7 @@ Additionally, below are the three main models in a form very similar to their SQ
   * charges : relationship (Charge)
 
 ### Charge
+A Charge is the relation that connects a specific celebrity to a specific crime. In order to uniquely identify a charge, the date and location of the crime are provided. Furthermore, the classification of the crime and the attorney associated with the given charge aid in the unique identification of the criminal charge in question.
   * id : integer (primary key, unique)
   * date : datetime (optional)
   * location : string (optional)
