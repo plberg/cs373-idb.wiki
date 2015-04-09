@@ -56,7 +56,8 @@ A Charge is the relation that connects a specific celebrity to a specific crime.
 * api.py: Contains all route definitions annd json response generations that re required by the api.
 * app.py: Contains the flask app definition and configurations.
 * initialize_db.py: Containt the entirety of the database as a combination of raw data and defined SQLAlchemy models. Used to update the database. This is inelegant, however very useful for our small data size and quick data and model turn around.
-* tests.py: Contains all tests, which are discussed in deatil later in this report.
+* tests.py: Contains all tests, which are discussed in detail later in this report.
+* test_app.py: Contains the server app that has an API which runs the unit tests and returns their results.
 * models.py: Contains detailed definitions of our three content pillars and four database tables.
 * views.py: Eqivilant to api.py, except for routing the webpages and http responses.
 *  filters.py: Contains filter functions that are passed in to the jinja template evaluations. Use this to pass *functions to templates.
