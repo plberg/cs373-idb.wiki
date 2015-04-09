@@ -14,8 +14,7 @@ For example, let's say someone wanted to find all the information on Carlos Irwi
 
 ### Examples of API Calls from Apiary Documentation
 
-* Query: /api/celebrity
-+ Response 200 (application/json)
+* Query '/api/celebrity' returns:
 
         [{
           "uri": "http://23.253.252.30/api/celebrity/1", "name": "John Smith", "id": 1
