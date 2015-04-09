@@ -9,17 +9,17 @@ The testing server provides an API call that runs the tests and returns the outp
 ### Model Attribute Tests
 These tests do not consider the database aspects of the model instances, but treat them as regular objects.  This just means that to test a given model we simply create an instance of the model and verify that the field values are correct. Because we do not add the model instance to the database, any fields which correspond to queries on other model tables will not have a meaningful value. So we check that all regular data fields contain the correct data, and all query fields return the empty list.
 
-## Model database tests
+### Model database tests
 These tests involve instantiating a single object of each model type, adding it to the database, then verifying that it may be obtained by querying the database. In addition to testing the models, this type of test gives confidence that the database is working correctly.
 
-## Query Attribute Tests
+### Query Attribute Tests
 As mentioned above, in addition to containing fields which are instance variables like in regular objects, model instances have fields which correspond to database queries. These tests check the correctness of these query fields. As these tests involve queries, all of the pertaining model instances must be added to the database before any assertions are checked. Note that the regular data fields are left as default values in these model instantiations as they are irrelevant and would only serve to obfuscate the code.For example, in one such test we create two charges each with the same celebrity, but with two different crimes. After adding them to the database, we check that calling the ‘crimes’ query field on the celebrity returns both crimes. 
 
-## Query Duplicate Tests
+### Query Duplicate Tests
 These tests are very similar to the previous type of test, except that they check that the query calls do not return duplicates. For example, we create two charges with the same celebrity and the same crime, then verify that calling the ‘crimes’ query on the celebrity only returns a single copy of the crime.
 
-## Local API Tests
+### Local API Tests
 Ideally we would unit test the api calls on a running server instance through the public internet. Unfortunately, we found this difficult with the flask application’s configuration, so we used a FlaskClient to test locally. This object simply takes a call with a url suffix, for example  ‘/api/celebrity’, maps this to the appropriate routing function and returns the result of the function call. We then test the returned value against expected JSON results. 
 
-## External API Tests
+### External API Tests
 In addition to the local API tests made in the previous project iteration, we have added tests which check the externally accessible API. Though these test makes the local tests somewhat redundant, we chose to leave them in for extra assurance, and because of the following issue. Because the data on the website changed often during the design process, it was a bit difficult to design the API unit tests in such a way that they did not over specify their expected results, but still did useful checks. To overcome this problem, the external API tests check the structure of the returned data for correctness, as well as that different API calls return consistent data. As the data on the site becomes more calcified, we may add more detailed tests of the actual data. In the mean time the local API tests provide a way to check toy data in more detail. 
