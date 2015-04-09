@@ -12,9 +12,9 @@ For example, let's say someone wanted to find all the information on Carlos Irwi
 * /api/charge
 * /api/charge/{id}
 
-### Examples of API Calls from Apiary
-## Celebrity Collection [/api/celebrity]
-### List all Celebrities [GET]
+### Examples of API Calls from Apiary Documentation
+
+* Query: /api/celebrity
 + Response 200 (application/json)
 
         [{
