@@ -160,11 +160,14 @@ A Charge is the relation that connects a specific celebrity to a specific crime.
 * initialize_db.py: Containt the entirety of the database as a combination of raw data and defined SQLAlchemy models. Used to update the database. This is inelegant, however very useful for our small data size and quick data and model turn around.
 * tests.py: Contains all tests, which are discussed in detail later in this report.
 * test_app.py: Contains the server app that has an API which runs the unit tests and returns their results.
+* test_run.py: Analogous to run.py, but for the test dev server.
+* test_uwsgi.sh: ~~Used for management of the uWSGI application that runs the test server. ./test_uwsgi.sh start will start the application and ./test_uwsgi.sh stop will stop the application.~~ DEPRICATED
 * models.py: Contains detailed definitions of our three content pillars and four database tables.
 * views.py: Eqivilant to api.py, except for routing the webpages and http responses.
-*  filters.py: Contains filter functions that are passed in to the jinja template evaluations. Use this to pass *functions to templates.
+* filters.py: Contains filter functions that are passed in to the jinja template evaluations. Use this to pass functions to templates.
 * run.py: Runs the development server. Also used by uWSGI to define and import the application.
-* uwsgi.sh: ~~Used for mangement of the uWSGI application. ./uwsgi.sh start will start the application and ./uwsgi.stop will elegantly kill it.~~
+* server.sh: Used for management of both the nginx and uwsgi servers. Manages nginx configuration and ensures nginx has the most recent configuration loaded. Manages log and pid files for both test and prod uwsgi applications. Use 'sudo ./server.sh [ start | stop | restart ]' to start, stop, or restart the entire application.
+* uwsgi.sh: ~~Used for mangement of the uWSGI application. ./uwsgi.sh start will start the application and ./uwsgi.stop will elegantly kill it.~~ DEPRICATED
 
 ## Configurations
 Our nginx routing is defined in /etc/nginx/sites-enabled/default and strictly routes any http requests made to the server directly to our uWSGI application which it expect to find at 127.0.0.1:5000. This is not flexible, and the correct way to do this would be to tell uWSGI to write a socket file somewhere and change the nginx configuration to point to that file instead of the string literal. We had issues getting uWSGI to run correctly with the socket file configuration, but this is a planned improvement. When the nginx configuration file is edited, use the command 'sudo nginx -s reload' to reload nginx with the updated configurations.
