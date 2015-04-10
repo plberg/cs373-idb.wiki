@@ -164,7 +164,7 @@ A Charge is the relation that connects a specific celebrity to a specific crime.
 * views.py: Eqivilant to api.py, except for routing the webpages and http responses.
 *  filters.py: Contains filter functions that are passed in to the jinja template evaluations. Use this to pass *functions to templates.
 * run.py: Runs the development server. Also used by uWSGI to define and import the application.
-* uwsgi.sh: Used for mangement of the uWSGI application. ./uwsgi.sh start will start the application and ./uwsgi.stop will elegantly kill it.
+* uwsgi.sh: ~~Used for mangement of the uWSGI application. ./uwsgi.sh start will start the application and ./uwsgi.stop will elegantly kill it.~~
 
 ## Configurations
 Our nginx routing is defined in /etc/nginx/sites-enabled/default and strictly routes any http requests made to the server directly to our uWSGI application which it expect to find at 127.0.0.1:5000. This is not flexible, and the correct way to do this would be to tell uWSGI to write a socket file somewhere and change the nginx configuration to point to that file instead of the string literal. We had issues getting uWSGI to run correctly with the socket file configuration, but this is a planned improvement. When the nginx configuration file is edited, use the command 'sudo nginx -s reload' to reload nginx with the updated configurations.
