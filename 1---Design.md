@@ -170,20 +170,29 @@ A Charge is the relation that connects a specific celebrity to a specific crime.
 * uwsgi.sh: ~~Used for mangement of the uWSGI application. ./uwsgi.sh start will start the application and ./uwsgi.stop will elegantly kill it.~~ DEPRICATED
 
 ## Configurations
-Our nginx routing is defined in /etc/nginx/sites-enabled/default and strictly routes any http requests made to the server directly to our uWSGI application which it expect to find at 127.0.0.1:5000. This is not flexible, and the correct way to do this would be to tell uWSGI to write a socket file somewhere and change the nginx configuration to point to that file instead of the string literal. We had issues getting uWSGI to run correctly with the socket file configuration, but this is a planned improvement. When the nginx configuration file is edited, use the command 'sudo nginx -s reload' to reload nginx with the updated configurations.
+Our nginx configuration has been simplified and included in our repo. Routing is defined locally in nginx.conf (which is copied to /etc/nginx/sites-enabled/default by server.sh) and strictly routes any http requests made to the server directly to our uWSGI applications via the following rules:
+* /api/tests maps to 127.0.0.1:5050
+* /tests/stats maps to 127.0.0.1:5051
+* /stats maps to 127.0.0.1:5001
+* everything else maps to 127.0.0.1:5000
+This is not flexible as nginx will only find the servers in those locations, and the correct way to do this would be to tell uWSGI to write a socket file somewhere and change the nginx configuration to point to that file instead of the string literal. We had issues getting uWSGI to run correctly with the socket file configuration, but this is a planned improvement. All changes to the nginx configuration should be made to the local nginx.conf file and when the nginx configuration file is edited, use the command 'sudo ./server.sh restart' to reload nginx with the updated configurations.
 
-Our uWSGI configuration is very simple and has been streamlined for server management. The entirety of the configuration is handled by uwsgi.sh. When running the start command, it initializes the application via nohup with the following flags:
+Our uWSGI configuration is very simple and has been streamlined for server management. The entirety of the configuration is handled by server.sh. When running the start command, it initializes the application via nohup with the following flags:
 * socket: Defines what ip address and port the application is listening on.
 * wsgi-file: Defines the location of the python file which has the flask application imported globally (in our case, run.py).
 * master: Sets up a master/worker configuration.
 * processes: Sets up 4 worker processes.
 * thread: Sets up two threads for those workers.
 * callable: The name of the flask application as defined in the wsgi-file
-* pidfile: Declares an (existing) file to overwrite with the pid of the master uWSGI process.
+* pidfile: Declares a file to overwrite with the pid of the master uWSGI process.
 
-When uwsgi.sh is run with the stop command, it reads the defined pidfile and sends a SIGINT signal to the process there, which causes the master process to shutdown all worker processes then shut istelf down. The script starts the server via the nohup program, to keep it running after logout, however this is not the recommended method of keeping a uWSGI application running. This should eventually be migrated over to uWSGI-Emperor to manage startup and maintenance of the uWSGI application. We opted to use nohup for simplicity sake.
+When server.sh is run with the stop command, it reads the defined pidfile and sends a SIGINT signal to the process there, which causes the master process to shutdown all worker processes then shut itself down. The script starts the server via the nohup program, to keep it running after logout, however this is not the recommended method of keeping a uWSGI application running. This should eventually be migrated over to uWSGI-Emperor to manage startup and maintenance of the uWSGI application. We opted to use nohup for simplicity sake.
 
-Our postgres configuration is particularly inelegant solution that was decided upon to reduce development overhead. We have two postgres users, postgres and parker. Parker is the actual owner of the celebs database, however the account goes mostly untouched. All processes intending to touch the server must be run as the postgres user. I repeat, you must ‘su postgres’ (password cs373) then execute commands like ‘python3 initialize_db.py’, ‘python3 run.py -p 5050’, or ‘./uwsgi.sh start’, otherwise the process will not hae adaquet permissions to read from the database.
+server.sh can also be called with the restart option, which merely calls ./server.sh stop the ./server.sh start with a second pause in between to let the previously held sockets get re-allocated.
+
+~~Our postgres configuration is particularly inelegant solution that was decided upon to reduce development overhead. We have two postgres users, postgres and parker. Parker is the actual owner of the celebs database, however the account goes mostly untouched. All processes intending to touch the server must be run as the postgres user. I repeat, you must ‘su postgres’ (password cs373) then execute commands like ‘python3 initialize_db.py’, ‘python3 run.py -p 5050’, or ‘./uwsgi.sh start’, otherwise the process will not have adequate permissions to read from the database.~~
+
+Our postgres configuration has been revamped, and now all users should have access to both the prod and test databases. The prod database is celebsdb and the test database is testsdb. When a new user is created, please follow the instructions in the README on database configuration to create the user in postgres and give them permissions.
 
 ## Technologies Used
 
