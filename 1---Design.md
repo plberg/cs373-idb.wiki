@@ -111,7 +111,7 @@ Charge `/api/charge/{id}`
             "location": "Austin, Texas"
         }
 
-## Models
+## Models (built with PostgreSQL DB)
 The three pillars of the website are Celebrities, Crimes, and Charges; for each pillar there is a flask model. An instance of the Celebrity model, unsurprisingly, corresponds to a specific celebrity. A Crime instance is a type of crime. Lastly, a Charge is little more than a tuple containing a celebrity and a crime, and corresponds to a specific instance of the celebrity in question being charged with performing the crime in question. In addition to these models corresponding to the three pillars, there is another model: CelebrityAlias. This model is quite simple, containing a celebrity and a string alias; it is not discussed in detail. The following UML diagram shows the relationships between the models. The CrimeDescription table is extraneous and not in use.
 
 ![Models](https://raw.githubusercontent.com/plberg/cs373-idb/master/uml.jpg)
