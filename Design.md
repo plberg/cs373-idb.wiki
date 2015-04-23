@@ -154,7 +154,7 @@ A Charge is the relation that connects a specific celebrity to a specific crime.
   * crime : relationship (Crime)
   * celebrity : relationship (Celebrity)
 
-## Code Source:
+## Source Code
 * api.py: Contains all route definitions annd json response generations that re required by the api.
 * app.py: Contains the flask app definition and configurations.
 * initialize_db.py: Containt the entirety of the database as a combination of raw data and defined SQLAlchemy models. Used to update the database. This is inelegant, however very useful for our small data size and quick data and model turn around.
