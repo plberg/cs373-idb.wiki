@@ -19,8 +19,7 @@ Because server sent event HTTP responses take an iterator as input, we needed a 
 Because we chose to have a separate test server there were problems caused by the same-origin policy. This policy disallows a script on a client page from accessing a domain other than the domain that served the page. The solution required very little additional code,but took a long time to discover, so we mention it here. The change simply involved setting a few headers in the server sent event HTTP response. The header 'Access-Control-Allow-Origin' needed to be set to url of the main website, so that its page were allows to access the test server. Also the 'Access-Control-Allow-Credentials' header needed to be set to a value equal to credentials which the calling Event Source object provides.
 
 ### Progress Bar
-We wanted the inter 
-
+We chose to use a progress bar to display the intermittent test output attractively. Bootstrap made implementing the progress bar quite simple; updating the bar just involved modifying an attribute of the bar element which controls the fill percentage when the event receive function is called. Though hopefully none of the unit tests will ever fail, we wanted a way for the progress bar to clearly show that an failure had occurred. When such a situation occurs, the progess bar turns red; to display this functionality we provided the page '/tests/fail' which runs tests which are intended to fail.
 
 ## Types of Tests
 ### Model Attribute Tests
