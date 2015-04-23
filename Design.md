@@ -12,7 +12,7 @@ In order to design the RESTful API it was necessary to consider what the end-use
 |/api/charge        |JSON List  |
 |/api/charge/{id}   |JSON Object|
 
-#### Examples
+### Examples
 Celebrity Collection `/api/celebrity`
 
        [{
