@@ -17,6 +17,7 @@
     - [Charge](https://github.com/plberg/cs373-idb/wiki/Design#charge)
   - [Search](https://github.com/plberg/cs373-idb/wiki/Design#search)
   - [Source Code](https://github.com/plberg/cs373-idb/wiki/Design#source-code)
+  - [Exercising SweTart's API](https://github.com/plberg/cs373-idb/wiki/Design#exercising-swetarts-api)
   - [Configurations](https://github.com/plberg/cs373-idb/wiki/Design#configurations)
   - [Technologies Used](https://github.com/plberg/cs373-idb/wiki/Design#technologies-used)
 - [Tests](https://github.com/plberg/cs373-idb/wiki/Tests)
