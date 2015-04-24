@@ -15,6 +15,7 @@
     - [Crime](https://github.com/plberg/cs373-idb/wiki/Design#crime)
     - [Celebrity](https://github.com/plberg/cs373-idb/wiki/Design#celebrity)
     - [Charge](https://github.com/plberg/cs373-idb/wiki/Design#charge)
+  - [Search](https://github.com/plberg/cs373-idb/wiki/Design#search)
   - [Source Code](https://github.com/plberg/cs373-idb/wiki/Design#source-code)
   - [Configurations](https://github.com/plberg/cs373-idb/wiki/Design#configurations)
   - [Technologies Used](https://github.com/plberg/cs373-idb/wiki/Design#technologies-used)
