@@ -169,6 +169,20 @@ A Charge is the relation that connects a specific celebrity to a specific crime.
 * server.sh: Used for management of both the nginx and uwsgi servers. Manages nginx configuration and ensures nginx has the most recent configuration loaded. Manages log and pid files for both test and prod uwsgi applications. Use 'sudo ./server.sh [ start | stop | restart ]' to start, stop, or restart the entire application.
 * uwsgi.sh: ~~Used for mangement of the uWSGI application. ./uwsgi.sh start will start the application and ./uwsgi.stop will elegantly kill it.~~ DEPRICATED
 
+## Search
+
+To implement a search feature, we made use of the sqlalchemy-searchable module and TSVectors. For every model that we want to be indexed for search, we define an additional column as a TSVector, consisting of the names of every text column that we want indexed. We also must add a line in the init_db script to initialize the metadata for each table.
+
+From there, the client sends both a search query string and a string identifying a table. We map the table string to a table, search vector, and transform method (and in the case of Celebrities, we join with CelebrityAlias to search aliases as well). From there, we use the sqlalchemy-searchable module to perform an intelligent search, with stop words and word stemming built in to the query. We also split the query by words, and join with "or" to perform a second query where the terms are or'ed together. We then strip the and query results from the or query results and concatenate the or results to the and results. This is then rendered to the client as the final search.
+
+The transform functions define a name, url, and description for each search term, where the descriptions are generated as follows:  
+
+ - We join every data member that was included in the search vectors together by spaces.  
+ - Using regular expressions, we wrap every instance of the individual search terms in <mark> tags, to highlight them on the rendered html.  
+ - Using more regular expressions, we truncate twenty characters on either side of the highlighted terms. 
+ 
+This is slightly insufficient, as sqlalchemy-searchable does a far far more intelligent search than just string matching, so some terms that may have matched in the database search are not highlighted in the rendered html, though this is  minor issue
+
 ## Exercising SWETarts API
 
 The manner in which we implemented the the exercising of the another group's API was to make a separate web page that pulled its information from that group's API. Using the API was fairly straight forward albeit slow at times due to the large amount of data that the API supplied. At first, the web page we implemented displayed too much data and was practically impossible to maneuver through. In order to solve this problem, we implemented a list with a drop down option. Upon clicking on a Superhero's name, the link drop downs and displays various tidbits of information about the given Superhero. 
