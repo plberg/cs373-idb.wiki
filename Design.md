@@ -169,6 +169,12 @@ A Charge is the relation that connects a specific celebrity to a specific crime.
 * server.sh: Used for management of both the nginx and uwsgi servers. Manages nginx configuration and ensures nginx has the most recent configuration loaded. Manages log and pid files for both test and prod uwsgi applications. Use 'sudo ./server.sh [ start | stop | restart ]' to start, stop, or restart the entire application.
 * uwsgi.sh: ~~Used for mangement of the uWSGI application. ./uwsgi.sh start will start the application and ./uwsgi.stop will elegantly kill it.~~ DEPRICATED
 
+## Exercising SWETarts API
+
+The manner in which we implemented the the exercising of the another group's API was to make a separate web page that pulled its information from that group's API. Using the API was fairly straight forward albeit slow at times due to the large amount of data that the API supplied. At first, the web page we implemented displayed too much data and was practically impossible to maneuver through. In order to solve this problem, we implemented a list with a drop down option. Upon clicking on a Superhero's name, the link drop downs and displays various tidbits of information about the given Superhero. 
+
+There were several pros and cons that are involved with using this given API. One of the pros of using the API was that it provides a simple interface between the underlying database and the data it contains. This meant that we did not have to know anything about the implementation of the underlying database and were able to query with a simple RESTful API Get call. One of the biggest cons related to using this specific API was the choice of implementation. It was simple to get a condensed list of all the data in a given pillar of content, however, upon querying for a specific data object within a pillar of content, the data that was returned was enormous. This resulted in the API web page to load rather slowly since it was pulling a lot of data from a third party endpoint. Overall, the API exercise page was implemented rather smoothly.
+
 ## Configurations
 Our nginx configuration has been simplified and included in our repo. Routing is defined locally in nginx.conf (which is copied to /etc/nginx/sites-enabled/default by server.sh) and strictly routes any http requests made to the server directly to our uWSGI applications via the following rules:
 * /api/tests maps to 127.0.0.1:5050
